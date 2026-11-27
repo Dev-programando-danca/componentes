@@ -13,5 +13,6 @@ export const routes: Routes = [
   { path: 'cliente', title: 'Sinergia — Cliente', canActivate: [authGuard, roleGuard], data: { roles: ['CLIENTE'] }, loadComponent: () => import('./features/dashboard/cliente/cliente.component').then(m => m.ClienteComponent) },
   { path: 'equipe', title: 'Sinergia — Equipe', canActivate: [authGuard, roleGuard], data: { roles: ['EQUIPE'] }, loadComponent: () => import('./features/dashboard/equipe/equipe.component').then(m => m.EquipeComponent) },
   { path: 'participante', title: 'Sinergia — Participante', canActivate: [authGuard, roleGuard], data: { roles: ['PARTICIPANTE'] }, loadComponent: () => import('./features/dashboard/participante/participante.component').then(m => m.ParticipanteComponent) },
+  { path: 'design-system', title: 'Sinergia — Design System', loadComponent: () => import('./features/design-system/vitrine.component').then(m => m.VitrineComponent) },
   { path: '**', redirectTo: '' }
 ];

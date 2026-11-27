@@ -1,0 +1,190 @@
+/* =============================================================================
+   SINERGIA — BASE GLOBAL
+   [BASE]  regras "a" e ":focus-visible" e as classes de componente da
+           documentação (.button-primary, .button-accent, .card, .input,
+           .alert-*, .table), sem alteração.
+   [FIGMA] corpo da página com os tokens e a classe utilitária .glass.
+   Enquanto o Bootstrap ainda estiver no angular.json, ele continua
+   valendo nas telas antigas; a migração é tela por tela.
+   ============================================================================= */
+
+body {
+  font-family: var(--font-interface);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line);
+  color: var(--text-primary);
+  background-color: var(--background-page);
+}
+
+/* ---------- [BASE] Links e foco ---------- */
+a { color: var(--link-default); text-decoration: underline; text-underline-offset: 0.15em; }
+a:hover { color: var(--link-hover); }
+:focus-visible { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); }
+.on-inverse-focus:focus-visible { outline-color: var(--focus-ring-inverse); }
+
+/* ---------- [BASE] Classes de componente ---------- */
+.button-primary {
+  font-family: var(--font-interface); font-size: var(--type-button-size); font-weight: var(--type-button-weight); line-height: var(--type-button-line);
+  color: var(--action-on-primary); background-color: var(--action-primary); border: 1px solid var(--action-primary); cursor: pointer;
+}
+.button-primary:hover { background-color: var(--action-primary-hover); border-color: var(--action-primary-hover); }
+.button-primary:active { background-color: var(--action-primary-active); border-color: var(--action-primary-active); }
+
+.button-accent {
+  font-family: var(--font-interface); font-size: var(--type-button-size); font-weight: var(--type-button-weight); line-height: var(--type-button-line);
+  color: var(--action-on-accent); background-color: var(--action-accent); border: 1px solid var(--action-accent); cursor: pointer;
+}
+.button-accent:hover { background-color: var(--action-accent-hover); border-color: var(--action-accent-hover); }
+
+.card { color: var(--text-primary); background-color: var(--background-page); border: 1px solid var(--border-subtle); }
+
+.input {
+  font-family: var(--font-interface); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line);
+  color: var(--text-primary); background-color: var(--background-page); border: 1px solid var(--border-control);
+}
+.input::placeholder { color: var(--text-placeholder); }
+
+.alert-success { color: var(--state-success-fg); background-color: var(--state-success-bg); }
+.alert-warning { color: var(--state-warning-fg); background-color: var(--state-warning-bg); }
+.alert-danger  { color: var(--state-danger-fg);  background-color: var(--state-danger-bg); border: 1px solid var(--state-danger-solid); }
+.alert-info    { color: var(--state-info-fg);    background-color: var(--state-info-bg); }
+
+.table { color: var(--text-primary); border-collapse: collapse; }
+.table th, .table td {
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-interface); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line);
+}
+
+/* ---------- [FIGMA] Vidro ----------
+   Superfície translúcida com desfoque e contorno em degradê branco de 1px.
+   Combine com um fundo semitransparente, ex.:
+   background: color-mix(in srgb, var(--background-page) 60%, transparent); */
+.glass {
+  position: relative;
+  isolation: isolate;
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--glass-border);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* ---------- Acessibilidade ---------- */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important; height: 1px !important;
+  padding: 0 !important; margin: -1px !important;
+  overflow: hidden !important; clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important; border: 0 !important;
+}
+
+/* ---------- [FIGMA] Conteúdo dos cards (usado dentro de <app-card>) ----------
+   Cores vêm de variáveis do card: funcionam nos tons default, brand e inverse. */
+.card-eyebrow {
+  margin: 0;
+  font-family: var(--font-data); font-size: var(--type-overline-size); font-weight: var(--type-overline-weight);
+  line-height: var(--type-overline-line); letter-spacing: var(--type-overline-spacing); text-transform: uppercase;
+  color: var(--card-eyebrow, var(--text-brand));
+}
+.card-title {
+  margin: 0;
+  font-family: var(--font-interface); font-size: var(--type-h4-size); font-weight: var(--type-h4-weight);
+  line-height: var(--type-h4-line); color: var(--card-title, var(--text-primary));
+}
+.card-text {
+  margin: 0;
+  font-family: var(--font-interface); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line);
+  color: var(--card-text, var(--text-secondary));
+}
+.card-meta {
+  display: inline-flex; align-items: center; gap: var(--space-2); margin: 0;
+  --icon-size: 16px;
+  font-family: var(--font-interface); font-size: var(--type-caption-size); line-height: var(--type-caption-line);
+  color: var(--card-text, var(--text-secondary));
+}
+.card-stack { display: flex; flex-direction: column; gap: var(--space-2); }
+.card-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: auto; }
+.card-icon-box {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: var(--space-11); height: var(--space-11); border-radius: var(--radius-md);
+  --icon-size: 22px;
+  background-color: var(--surface-brand-soft); color: var(--text-brand);
+}
+.card-avatar {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 72px; height: 72px; border-radius: var(--radius-full);
+  background-color: var(--color-green-200); color: var(--color-green-900);
+  font-family: var(--font-interface); font-size: var(--type-h4-size); font-weight: 600;
+}
+.card-media-placeholder {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 180px; --icon-size: 32px;
+  background-color: var(--color-green-100); color: var(--color-green-700);
+}
+app-card[data-layout="horizontal"] > .ds-card__media > * { width: 200px; flex: none; }
+app-card [cardMedia] { width: 100%; object-fit: cover; }
+
+/* ---------- Link de ação dentro da Navbar escura (ex.: Login) ---------- */
+.navbar-link {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-2); border-radius: var(--radius-sm);
+  color: var(--color-neutral-0); font-family: var(--font-interface);
+  font-size: var(--type-label-size); font-weight: var(--type-label-weight); line-height: var(--type-label-line);
+  text-decoration: none;
+}
+.navbar-link:hover { color: var(--color-sand-200); }
+.navbar-link:focus-visible { outline: 2px solid var(--focus-ring-inverse); outline-offset: 2px; }
+/* itens soltos no corpo do card não esticam na largura toda */
+.ds-card__body > app-badge,
+.ds-card__body > .card-icon-box,
+.ds-card__body > .card-avatar { align-self: flex-start; }
+
+/* ---------- Ações projetadas no Alert (links "Ver detalhes", "Dispensar") ---------- */
+app-alert [alertActions] {
+  color: inherit;
+  font-family: var(--font-interface); font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight); line-height: var(--type-label-line);
+}
+app-alert button[alertActions] { padding: 0; border: 0; background: none; cursor: pointer; text-decoration: underline; text-underline-offset: 0.15em; }
+
+/* ---------- [FIGMA] Tooltip (criado pela diretiva appTooltip no <body>) ---------- */
+.ds-tooltip {
+  position: absolute;
+  z-index: 1100;
+  max-width: 240px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: color-mix(in srgb, var(--color-neutral-900) 92%, transparent);
+  color: var(--color-neutral-0);
+  font-family: var(--font-interface);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+  box-shadow: var(--shadow-md);
+  pointer-events: none;
+  animation: ds-tooltip-in var(--duration-base) var(--ease-out);
+}
+.ds-tooltip::after {
+  content: "";
+  position: absolute;
+  border: 6px solid transparent;
+}
+.ds-tooltip[data-placement="top"]::after    { top: 100%; left: 50%; margin-left: -6px; border-top-color: var(--color-neutral-900); }
+.ds-tooltip[data-placement="bottom"]::after { bottom: 100%; left: 50%; margin-left: -6px; border-bottom-color: var(--color-neutral-900); }
+.ds-tooltip[data-placement="left"]::after   { left: 100%; top: 50%; margin-top: -6px; border-left-color: var(--color-neutral-900); }
+.ds-tooltip[data-placement="right"]::after  { right: 100%; top: 50%; margin-top: -6px; border-right-color: var(--color-neutral-900); }
+@keyframes ds-tooltip-in { from { opacity: 0; } }
+app-popover [popoverActions] {
+  color: var(--link-default);
+  font-family: var(--font-interface); font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight); line-height: var(--type-label-line);
+}

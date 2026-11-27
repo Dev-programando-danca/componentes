@@ -1,0 +1,174 @@
+/* Botão — Design System Sinergia
+   md: 48px de altura (padding --space-3/--space-5) · sm: 40px (--space-2/--space-4).
+   Tudo por token; o tema escuro funciona sem regra extra. */
+
+:host {
+  /* variáveis internas de cada variante */
+  --_bg: transparent;
+  --_bg-hover: var(--_bg);
+  --_bg-active: var(--_bg-hover);
+  --_fg: var(--text-primary);
+  --_fg-hover: var(--_fg);
+  --_border: transparent;
+  --_glass: 1;
+  --icon-size: 20px; /* ícones projetados herdam este tamanho */
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--space-12);
+  padding: var(--space-3) var(--space-5);
+  border: 1.5px solid var(--_border);
+  border-radius: var(--radius-md);
+  background-color: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--font-interface);
+  font-size: var(--type-button-size);
+  font-weight: var(--type-button-weight);
+  line-height: var(--type-button-line);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+/* contorno de vidro: degradê branco de 1px (Figma: "Linear 100%, interno") */
+:host::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--glass-border);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: var(--_glass);
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+:host(:hover) { background-color: var(--_bg-hover); color: var(--_fg-hover); }
+:host(:active) { background-color: var(--_bg-active); transform: translateY(0.5px); }
+:host(:focus-visible) { outline: none; box-shadow: var(--focus-shadow); }
+
+/* ---------- Tamanho sm ---------- */
+:host(.ds-button--sm) {
+  min-height: var(--space-10);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-line);
+  --icon-size: 16px;
+}
+
+/* ---------- Só ícone (Button / Icon): quadrado ---------- */
+:host(.ds-button--icon-only) {
+  min-width: var(--space-12);
+  padding: var(--space-3);
+}
+:host(.ds-button--icon-only.ds-button--sm) {
+  min-width: var(--space-10);
+  padding: var(--space-2);
+}
+
+/* ---------- FAB: botão flutuante redondo ---------- */
+:host(.ds-button--fab) {
+  --icon-size: 24px;
+  min-width: var(--space-14);
+  min-height: var(--space-14);
+  padding: var(--space-4) var(--space-6) var(--space-4) var(--space-5);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-lg);
+}
+:host(.ds-button--fab.ds-button--icon-only) { padding: var(--space-4); }
+:host(.ds-button--fab:focus-visible) { box-shadow: var(--focus-shadow), var(--shadow-lg); }
+
+/* ---------- Variantes ---------- */
+:host(.ds-button--primary) {
+  --_bg: color-mix(in srgb, var(--action-primary) 88%, transparent);
+  --_bg-hover: color-mix(in srgb, var(--action-primary-hover) 88%, transparent);
+  --_bg-active: color-mix(in srgb, var(--action-primary-active) 88%, transparent);
+  --_fg: var(--action-on-primary);
+}
+
+:host(.ds-button--secondary) {
+  --_bg: color-mix(in srgb, var(--background-page) 60%, transparent);
+  --_bg-hover: color-mix(in srgb, var(--surface-muted) 60%, transparent);
+  --_bg-active: color-mix(in srgb, var(--border-subtle) 60%, transparent);
+  --_fg: var(--text-primary);
+  --_border: var(--border-strong);
+}
+
+/* Tertiary: sand-700/sand-800 com texto branco (contraste ≥ 4,5:1) */
+:host(.ds-button--tertiary) {
+  --_bg: color-mix(in srgb, var(--color-sand-700) 88%, transparent);
+  --_bg-hover: color-mix(in srgb, var(--color-sand-800) 88%, transparent);
+  --_bg-active: color-mix(in srgb, var(--color-sand-800) 88%, transparent);
+  --_fg: var(--color-neutral-0);
+}
+
+:host(.ds-button--outline) {
+  --_bg-hover: color-mix(in srgb, var(--surface-brand-soft) 60%, transparent);
+  --_bg-active: color-mix(in srgb, var(--surface-brand-soft) 90%, var(--action-primary));
+  --_fg: var(--text-brand);
+  --_border: var(--action-primary);
+}
+
+:host(.ds-button--ghost) {
+  --_bg-hover: color-mix(in srgb, var(--surface-brand-soft) 60%, transparent);
+  --_bg-active: color-mix(in srgb, var(--surface-brand-soft) 90%, var(--action-primary));
+  --_fg: var(--text-brand);
+  --_glass: 0;
+}
+:host(.ds-button--ghost:hover) { --_glass: 1; }
+
+/* Text: mesmo tamanho do Ghost, sem fundo, sublinhado no hover */
+:host(.ds-button--text) {
+  --_fg: var(--link-default);
+  --_fg-hover: var(--link-hover);
+  --_glass: 0;
+}
+:host(.ds-button--text:hover) { text-decoration: underline; text-underline-offset: 0.15em; }
+
+/* Danger: ação destrutiva (Excluir) */
+:host(.ds-button--danger) {
+  --_bg: color-mix(in srgb, var(--state-danger-solid) 88%, transparent);
+  --_bg-hover: color-mix(in srgb, var(--color-red-800) 88%, transparent);
+  --_bg-active: color-mix(in srgb, var(--color-red-800) 96%, transparent);
+  --_fg: var(--color-neutral-0);
+}
+
+/* ---------- Desabilitado e carregando ---------- */
+:host(:disabled),
+:host([aria-disabled="true"]) {
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none;
+}
+:host(:disabled) {
+  --_bg: color-mix(in srgb, var(--surface-muted) 60%, transparent);
+  --_fg: var(--text-placeholder);
+  --_border: transparent;
+}
+:host(.ds-button--secondary:disabled),
+:host(.ds-button--outline:disabled) { --_bg: transparent; --_border: var(--border-subtle); }
+:host(.ds-button--ghost:disabled),
+:host(.ds-button--text:disabled) { --_bg: transparent; }
+
+:host(.is-loading) { cursor: progress; }
+
+.ds-button__label { display: inline-flex; align-items: center; gap: var(--space-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  :host(:active) { transform: none; }
+}
