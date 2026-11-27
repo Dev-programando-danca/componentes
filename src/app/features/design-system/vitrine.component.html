@@ -1,0 +1,76 @@
+<main class="vitrine">
+  <header class="vitrine__header">
+    <div>
+      <p class="type-overline vitrine__eyebrow">Design System · lote 1</p>
+      <h1 class="type-h2">Sinergia — componentes</h1>
+      <p class="type-body vitrine__lead">
+        Tokens, tipografia, botões e spinner gerados a partir do Figma.
+        Use esta página para conferir os estados nos temas claro e escuro.
+      </p>
+    </div>
+    <button appButton variant="secondary" size="sm" type="button"
+            [attr.aria-pressed]="escuro()" (click)="escuro.set(!escuro())">
+      {{ escuro() ? 'Tema claro' : 'Tema escuro' }}
+    </button>
+  </header>
+
+  <section class="vitrine__secao" aria-labelledby="titulo-botoes">
+    <h2 id="titulo-botoes" class="type-h3">Botões</h2>
+    <div class="vitrine__tabela" role="table" aria-label="Variantes e estados dos botões">
+      <div class="vitrine__linha vitrine__linha--cabecalho" role="row">
+        <span role="columnheader" class="type-overline">Variante</span>
+        <span role="columnheader" class="type-overline">md</span>
+        <span role="columnheader" class="type-overline">sm</span>
+        <span role="columnheader" class="type-overline">Desabilitado</span>
+        <span role="columnheader" class="type-overline">Carregando</span>
+      </div>
+      @for (v of variantes; track v.valor) {
+        <div class="vitrine__linha" role="row">
+          <span role="rowheader" class="type-label">{{ v.nome }}</span>
+          <span role="cell"><button appButton type="button" [variant]="v.valor">Botão</button></span>
+          <span role="cell"><button appButton type="button" [variant]="v.valor" size="sm">Botão</button></span>
+          <span role="cell"><button appButton type="button" [variant]="v.valor" disabled>Botão</button></span>
+          <span role="cell"><button appButton type="button" [variant]="v.valor" loading>Salvando</button></span>
+        </div>
+      }
+    </div>
+    <p class="type-body-sm vitrine__nota">
+      Passe o mouse e use Tab para ver hover, pressionado e foco.
+      O botão também funciona em links: <a appButton variant="text" href="#titulo-botoes">Ler metodologia</a>
+    </p>
+  </section>
+
+  <section class="vitrine__secao" aria-labelledby="titulo-spinner">
+    <h2 id="titulo-spinner" class="type-h3">Spinner</h2>
+    <div class="vitrine__grupo">
+      <app-spinner size="sm" />
+      <app-spinner size="md" />
+      <app-spinner size="lg" />
+      <span class="vitrine__inverso">
+        <app-spinner size="sm" tone="inverse" />
+        <app-spinner size="md" tone="inverse" />
+        <app-spinner size="lg" tone="inverse" />
+      </span>
+    </div>
+  </section>
+
+  <section class="vitrine__secao" aria-labelledby="titulo-tipografia">
+    <h2 id="titulo-tipografia" class="type-h3">Tipografia</h2>
+    <div class="vitrine__tipos">
+      <p class="type-display">Display</p>
+      <p class="type-h1">Título H1</p>
+      <p class="type-h2">Título H2</p>
+      <p class="type-h3">Título H3</p>
+      <p class="type-h4">Título H4</p>
+      <p class="type-stat">1.248</p>
+      <p class="type-quote">“Os dados mudaram a forma como planejamos.”</p>
+      <p class="type-lead">Lead — texto de abertura de seção.</p>
+      <p class="type-body">Body — texto corrido para leitura longa.</p>
+      <p class="type-body-sm">Body sm — textos de apoio.</p>
+      <p class="type-label">Label — rótulos de campo</p>
+      <p class="type-caption">Caption — legendas e ajuda</p>
+      <p class="type-overline">Overline — sobretítulo</p>
+      <p class="type-data">SNG-2026-041 · 25/11/2026</p>
+    </div>
+  </section>
+</main>

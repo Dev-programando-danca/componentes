@@ -1,0 +1,88 @@
+/* =============================================================================
+   SINERGIA — BASE GLOBAL
+   [BASE]  regras "a" e ":focus-visible" e as classes de componente da
+           documentação (.button-primary, .button-accent, .card, .input,
+           .alert-*, .table), sem alteração.
+   [FIGMA] corpo da página com os tokens e a classe utilitária .glass.
+   Enquanto o Bootstrap ainda estiver no angular.json, ele continua
+   valendo nas telas antigas; a migração é tela por tela.
+   ============================================================================= */
+
+body {
+  font-family: var(--font-interface);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line);
+  color: var(--text-primary);
+  background-color: var(--background-page);
+}
+
+/* ---------- [BASE] Links e foco ---------- */
+a { color: var(--link-default); text-decoration: underline; text-underline-offset: 0.15em; }
+a:hover { color: var(--link-hover); }
+:focus-visible { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); }
+.on-inverse-focus:focus-visible { outline-color: var(--focus-ring-inverse); }
+
+/* ---------- [BASE] Classes de componente ---------- */
+.button-primary {
+  font-family: var(--font-interface); font-size: var(--type-button-size); font-weight: var(--type-button-weight); line-height: var(--type-button-line);
+  color: var(--action-on-primary); background-color: var(--action-primary); border: 1px solid var(--action-primary); cursor: pointer;
+}
+.button-primary:hover { background-color: var(--action-primary-hover); border-color: var(--action-primary-hover); }
+.button-primary:active { background-color: var(--action-primary-active); border-color: var(--action-primary-active); }
+
+.button-accent {
+  font-family: var(--font-interface); font-size: var(--type-button-size); font-weight: var(--type-button-weight); line-height: var(--type-button-line);
+  color: var(--action-on-accent); background-color: var(--action-accent); border: 1px solid var(--action-accent); cursor: pointer;
+}
+.button-accent:hover { background-color: var(--action-accent-hover); border-color: var(--action-accent-hover); }
+
+.card { color: var(--text-primary); background-color: var(--background-page); border: 1px solid var(--border-subtle); }
+
+.input {
+  font-family: var(--font-interface); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line);
+  color: var(--text-primary); background-color: var(--background-page); border: 1px solid var(--border-control);
+}
+.input::placeholder { color: var(--text-placeholder); }
+
+.alert-success { color: var(--state-success-fg); background-color: var(--state-success-bg); }
+.alert-warning { color: var(--state-warning-fg); background-color: var(--state-warning-bg); }
+.alert-danger  { color: var(--state-danger-fg);  background-color: var(--state-danger-bg); border: 1px solid var(--state-danger-solid); }
+.alert-info    { color: var(--state-info-fg);    background-color: var(--state-info-bg); }
+
+.table { color: var(--text-primary); border-collapse: collapse; }
+.table th, .table td {
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-interface); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line);
+}
+
+/* ---------- [FIGMA] Vidro ----------
+   Superfície translúcida com desfoque e contorno em degradê branco de 1px.
+   Combine com um fundo semitransparente, ex.:
+   background: color-mix(in srgb, var(--background-page) 60%, transparent); */
+.glass {
+  position: relative;
+  isolation: isolate;
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--glass-border);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* ---------- Acessibilidade ---------- */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important; height: 1px !important;
+  padding: 0 !important; margin: -1px !important;
+  overflow: hidden !important; clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important; border: 0 !important;
+}
