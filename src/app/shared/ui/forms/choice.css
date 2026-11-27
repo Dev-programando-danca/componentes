@@ -1,0 +1,66 @@
+/* Estrutura comum de checkbox, radio e toggle: controle 20px + rótulo, gap 12. */
+
+:host { display: inline-flex; }
+
+.choice {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--space-6);
+  font-family: var(--font-interface);
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-line);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+/* input nativo fica invisível, mas continua no lugar para foco e clique */
+.choice__native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+  z-index: 1;
+}
+
+.choice__box {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--border-control);
+  border-radius: var(--radius-sm);
+  background-color: var(--background-page);
+  color: var(--action-on-primary);
+  transition:
+    background-color var(--duration-medium) var(--ease-in-out),
+    border-color var(--duration-medium) var(--ease-in-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+/* hover */
+.choice:hover .choice__box { border-color: var(--action-primary); background-color: var(--surface-brand-soft); }
+
+/* marcado / indeterminado */
+.choice__native:checked + .choice__box,
+.choice__native:indeterminate + .choice__box {
+  border-color: var(--action-primary);
+  background-color: var(--action-primary);
+}
+
+/* foco por teclado */
+.choice__native:focus-visible + .choice__box,
+.choice__native:focus-visible + .choice__track { box-shadow: var(--focus-shadow); }
+
+/* desabilitado */
+.choice.is-disabled { color: var(--text-placeholder); cursor: not-allowed; }
+.choice.is-disabled .choice__box { border-color: var(--border-subtle); background-color: var(--surface-muted); }
+.choice.is-disabled .choice__native:checked + .choice__box { background-color: var(--border-subtle); color: var(--text-placeholder); }
+
+.choice__label:empty { display: none; }

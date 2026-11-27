@@ -11,6 +11,7 @@
   --_fg-hover: var(--_fg);
   --_border: transparent;
   --_glass: 1;
+  --icon-size: 20px; /* ícones projetados herdam este tamanho */
 
   position: relative;
   isolation: isolate;
@@ -67,7 +68,30 @@
   padding: var(--space-2) var(--space-4);
   font-size: var(--type-label-size);
   line-height: var(--type-label-line);
+  --icon-size: 16px;
 }
+
+/* ---------- Só ícone (Button / Icon): quadrado ---------- */
+:host(.ds-button--icon-only) {
+  min-width: var(--space-12);
+  padding: var(--space-3);
+}
+:host(.ds-button--icon-only.ds-button--sm) {
+  min-width: var(--space-10);
+  padding: var(--space-2);
+}
+
+/* ---------- FAB: botão flutuante redondo ---------- */
+:host(.ds-button--fab) {
+  --icon-size: 24px;
+  min-width: var(--space-14);
+  min-height: var(--space-14);
+  padding: var(--space-4) var(--space-6) var(--space-4) var(--space-5);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-lg);
+}
+:host(.ds-button--fab.ds-button--icon-only) { padding: var(--space-4); }
+:host(.ds-button--fab:focus-visible) { box-shadow: var(--focus-shadow), var(--shadow-lg); }
 
 /* ---------- Variantes ---------- */
 :host(.ds-button--primary) {
@@ -115,6 +139,14 @@
   --_glass: 0;
 }
 :host(.ds-button--text:hover) { text-decoration: underline; text-underline-offset: 0.15em; }
+
+/* Danger: ação destrutiva (Excluir) */
+:host(.ds-button--danger) {
+  --_bg: color-mix(in srgb, var(--state-danger-solid) 88%, transparent);
+  --_bg-hover: color-mix(in srgb, var(--color-red-800) 88%, transparent);
+  --_bg-active: color-mix(in srgb, var(--color-red-800) 96%, transparent);
+  --_fg: var(--color-neutral-0);
+}
 
 /* ---------- Desabilitado e carregando ---------- */
 :host(:disabled),

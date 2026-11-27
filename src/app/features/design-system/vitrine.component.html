@@ -40,6 +40,384 @@
     </p>
   </section>
 
+  <section class="vitrine__secao" aria-labelledby="titulo-variacoes">
+    <h2 id="titulo-variacoes" class="type-h3">Botões com ícone, só ícone e FAB</h2>
+    <div class="vitrine__grupo">
+      <button appButton type="button"><app-icon name="check" /> Aceitar</button>
+      <button appButton type="button"><app-icon name="check-circle" /> Confirmar</button>
+      <button appButton type="button"><app-icon name="lock" /> Autorizar</button>
+      <button appButton variant="secondary" type="button"><app-icon name="x" /> Recusar</button>
+      <button appButton variant="danger" type="button"><app-icon name="trash" /> Excluir</button>
+    </div>
+    <div class="vitrine__grupo">
+      <button appButton iconOnly type="button" aria-label="Adicionar"><app-icon name="plus" /></button>
+      <button appButton iconOnly variant="secondary" type="button" aria-label="Adicionar"><app-icon name="plus" /></button>
+      <button appButton iconOnly variant="ghost" type="button" aria-label="Fechar"><app-icon name="x" /></button>
+      <button appButton fab iconOnly type="button" aria-label="Nova pesquisa"><app-icon name="plus" /></button>
+      <button appButton fab type="button"><app-icon name="plus" /> Nova pesquisa</button>
+    </div>
+  </section>
+
+  <section class="vitrine__secao" aria-labelledby="titulo-icones">
+    <h2 id="titulo-icones" class="type-h3">Ícones</h2>
+    <ul class="vitrine__icones">
+      @for (nome of icones; track nome) {
+        <li><app-icon [name]="nome" /><span class="type-caption">{{ nome }}</span></li>
+      }
+    </ul>
+  </section>
+
+  <section class="vitrine__secao" aria-labelledby="titulo-badge">
+    <h2 id="titulo-badge" class="type-h3">Badge e contador</h2>
+    <div class="vitrine__grupo">
+      @for (t of tons; track t) { <app-badge [tone]="t" dot>{{ t }}</app-badge> }
+    </div>
+    <div class="vitrine__grupo">
+      @for (t of tons; track t) { <app-badge [tone]="t" variant="solid">{{ t }}</app-badge> }
+    </div>
+    <div class="vitrine__grupo">
+      <app-counter icon="bell" [count]="3" />
+      <app-counter icon="send" [count]="12" label="Mensagens" />
+      <app-counter icon="user" [count]="140" label="Convites" />
+    </div>
+  </section>
+
+  <section class="vitrine__secao" aria-labelledby="titulo-form">
+    <h2 id="titulo-form" class="type-h3">Formulário</h2>
+    <form class="vitrine__form" [formGroup]="form" novalidate>
+      <app-text-field label="Nome do projeto" placeholder="Ex.: Pesquisa de satisfação" helper="Até 60 caracteres."
+                      formControlName="nome" required [error]="erro('nome')" />
+      <app-text-field label="E-mail" type="email" icon="send" placeholder="nome@empresa.com.br"
+                      formControlName="email" [error]="erro('email')" />
+      <app-select label="Região" placeholder="Selecione uma região" helper="Texto de ajuda opcional."
+                  [options]="regioes" formControlName="regiao" required [error]="erro('regiao')" />
+      <app-text-field label="Projeto (bloqueado)" [formControl]="bloqueado" />
+      <app-radio-group legend="Tipo de estudo" [options]="tipos" formControlName="tipo" orientation="horizontal" />
+      <div class="vitrine__coluna">
+        <app-checkbox formControlName="notificar">Notificar a equipe por e-mail</app-checkbox>
+        <app-checkbox formControlName="randomizar">Randomizar opções</app-checkbox>
+        <app-checkbox indeterminate>Selecionar todos</app-checkbox>
+        <app-checkbox disabled>Opção indisponível</app-checkbox>
+      </div>
+      <div class="vitrine__coluna">
+        <app-toggle formControlName="ativo">Notificações</app-toggle>
+        <app-toggle disabled>Indisponível</app-toggle>
+      </div>
+    </form>
+    <pre class="type-data vitrine__valor">{{ form.getRawValue() | json }}</pre>
+  </section>
+
+  <section class="vitrine__secao" aria-labelledby="titulo-quiz">
+    <h2 id="titulo-quiz" class="type-h3">Verdadeiro e Falso e termos</h2>
+    <div class="vitrine__duas">
+      <app-true-false [formControl]="form.controls.resposta" overline="Pergunta 3 de 10"
+                      question="A margem de erro diminui quando a amostra aumenta."
+                      [feedback]="form.controls.resposta.value === null ? null : (form.controls.resposta.value ? 'correct' : 'incorrect')" />
+      <app-terms title="Termos de uso dos dados" checkboxLabel="Li e concordo com os termos de uso"
+                 (accept)="termosAceitos.set(true)" (cancel)="termosAceitos.set(false)">
+        Os dados coletados serão usados apenas para fins de pesquisa, de forma anônima,
+        e excluídos ao fim do estudo.
+      </app-terms>
+    </div>
+    @if (termosAceitos()) { <p class="type-body-sm">Termos aceitos.</p> }
+  </section>
+
+  <section class="vitrine__secao" aria-labelledby="titulo-cards">
+    <h2 id="titulo-cards" class="type-h3">Cards</h2>
+    <div class="vitrine__cards">
+      <app-card>
+        <app-badge>Rascunho</app-badge>
+        <div class="card-stack">
+          <h3 class="card-title">Título do card</h3>
+          <p class="card-text">Texto de apoio do card com até três linhas. Use body-sm e cor text/secondary.</p>
+        </div>
+        <div class="card-actions"><a appButton variant="text" size="sm" href="#titulo-cards">Saiba mais <app-icon name="arrow-right" /></a></div>
+      </app-card>
+
+      <app-card tone="brand">
+        <span class="card-icon-box"><app-icon name="info" /></span>
+        <p class="card-eyebrow">Metodologia</p>
+        <div class="card-stack">
+          <h3 class="card-title">Como coletamos os dados</h3>
+          <p class="card-text">Pesquisas presenciais e telefônicas com amostra estratificada por região e faixa etária.</p>
+        </div>
+        <div class="card-actions"><a appButton variant="text" size="sm" href="#titulo-cards">Ler metodologia <app-icon name="arrow-right" /></a></div>
+      </app-card>
+
+      <app-card>
+        <span class="card-avatar" aria-hidden="true">MS</span>
+        <div class="card-stack">
+          <h3 class="card-title">Marina Souza</h3>
+          <p class="card-text">Coordenadora de campo · Rio de Janeiro</p>
+        </div>
+        <div class="card-row"><app-badge tone="success" dot>Disponível</app-badge></div>
+        <div class="card-actions">
+          <button appButton variant="secondary" size="sm" type="button">Mensagem</button>
+          <button appButton size="sm" type="button">Convidar</button>
+        </div>
+      </app-card>
+
+      <app-card>
+        <div cardMedia class="card-media-placeholder"><app-icon name="image" /></div>
+        <app-badge tone="brand">Mobilidade</app-badge>
+        <div class="card-stack">
+          <h3 class="card-title">Acesso à atenção básica</h3>
+          <p class="card-text">Levantamento sobre tempo de espera nas clínicas da família.</p>
+        </div>
+        <p class="card-meta"><app-icon name="calendar" /> Publicado em 12 nov 2026</p>
+      </app-card>
+
+      <app-card>
+        <span class="card-icon-box"><app-icon name="send" /></span>
+        <div class="card-stack">
+          <h3 class="card-title">Solicite uma proposta</h3>
+          <p class="card-text">Conte o objetivo do estudo e retornamos com escopo, prazo e investimento.</p>
+        </div>
+        <button appButton type="button">Pedir proposta</button>
+      </app-card>
+
+      <app-card tone="inverse">
+        <div class="card-row"><app-badge tone="warning" variant="solid">Destaque</app-badge></div>
+        <h3 class="card-title type-h3">Pesquisa Rio 2026</h3>
+        <p class="card-text type-quote">“Dados que orientam decisões públicas.”</p>
+        <div class="card-actions"><button appButton variant="tertiary" type="button">Ver resultados</button></div>
+      </app-card>
+    </div>
+
+    <app-card layout="horizontal">
+      <div cardMedia class="card-media-placeholder"><app-icon name="image" /></div>
+      <app-badge tone="success">Concluído</app-badge>
+      <div class="card-stack">
+        <h3 class="card-title">Hábitos de consumo digital</h3>
+        <p class="card-text">Pesquisa quantitativa com 2.400 entrevistas em todo o estado.</p>
+      </div>
+      <div class="card-actions">
+        <button appButton variant="outline" size="sm" type="button">Ver relatório</button>
+        <button appButton variant="ghost" size="sm" type="button">Compartilhar</button>
+      </div>
+    </app-card>
+
+    <div class="vitrine__cards">
+      <app-stat-card label="Entrevistas realizadas" value="1.248" icon="chart" trend="+12% vs. mês anterior"
+                     [progress]="73" meta="Meta: 1.700 · 73% concluído" />
+      <app-notification-card title="Relatório de campo aprovado" time="há 5 min"
+                             message="Marina Souza aprovou a base da coleta de outubro."
+                             [unread]="!notificacaoLida()" (open)="notificacaoLida.set(true)" />
+      <app-expandable-card title="Detalhes da amostra" icon="folder" [(expanded)]="amostraAberta">
+        <p class="card-text">1.248 entrevistas em 92 municípios, margem de erro de 2,8 p.p. e nível de confiança de 95%.</p>
+      </app-expandable-card>
+    </div>
+    <app-choice-cards legend="Plano" [options]="planos" [formControl]="plano" />
+  </section>
+
+  <section class="vitrine__secao" aria-labelledby="titulo-nav">
+    <h2 id="titulo-nav" class="type-h3">Navegação</h2>
+    <app-breadcrumb [items]="migalhas" highlighted />
+    <app-breadcrumb [items]="migalhas.slice(0, 3)" />
+    <div class="vitrine__palco">
+      <app-navbar [links]="linksNavbar" [(language)]="idioma">
+        <a navbarActions class="navbar-link" href="#titulo-nav">Login</a>
+      </app-navbar>
+    </div>
+    <div class="vitrine__palco vitrine__palco--sidebar">
+      <app-sidebar [sections]="menu" [user]="{ name: 'Wallace Toledo', role: 'Analista', initials: 'WT' }"
+                   [(collapsed)]="sidebarRecolhida" />
+      <app-sidebar [sections]="menu" [user]="{ name: 'Wallace Toledo', role: 'Analista', initials: 'WT' }" [collapsed]="true" />
+    </div>
+    <app-page-header overline="Projeto · SNG-2026-041" title="Mobilidade urbana 2026" [tabs]="abas">
+      <button pageHeaderActions appButton variant="secondary" size="sm" type="button"><app-icon name="file" /> Exportar</button>
+      <button pageHeaderActions appButton size="sm" type="button"><app-icon name="plus" /> Nova coleta</button>
+    </app-page-header>
+  </section>
+
+  <section class="vitrine__secao" aria-labelledby="titulo-modais">
+    <h2 id="titulo-modais" class="type-h3">Modais</h2>
+    <div class="vitrine__grupo">
+      @for (m of modais; track m.tipo) {
+        <button appButton variant="secondary" size="sm" type="button" (click)="modalAberto.set(m.tipo)">{{ m.tipo }}</button>
+      }
+      <button appButton variant="secondary" size="sm" type="button" (click)="modalAberto.set('form')">form</button>
+      <button appButton size="sm" type="button" (click)="fullscreenAberto.set(true)">fullscreen</button>
+    </div>
+
+    @for (m of modais; track m.tipo) {
+      <app-modal [open]="modalAberto() === m.tipo" (openChange)="!$event && modalAberto.set(null)"
+                 [type]="m.tipo" [title]="m.titulo" [description]="m.descricao">
+        @if (m.tipo === 'default') {
+          <p class="card-text vitrine__area">Área de conteúdo livre: textos, listas, tabelas ou formulários curtos.</p>
+        }
+        @if (m.tipo === 'error') { <p class="type-data vitrine__erro">Código do erro: SNG-ERR-504 · 25/11/2026 11:42</p> }
+        @if (m.tipo === 'danger') {
+          <app-text-field label="Digite EXCLUIR para confirmar" placeholder="EXCLUIR" helper="Confirmação obrigatória para ações irreversíveis." />
+        }
+        <ng-container modalFooter>
+          @if (m.tipo !== 'success' && m.tipo !== 'info') {
+            <button appButton variant="secondary" type="button" (click)="modalAberto.set(null)"><app-icon name="x" /> Cancelar</button>
+          }
+          <button appButton type="button" [variant]="m.tipo === 'danger' ? 'danger' : 'primary'" (click)="modalAberto.set(null)">
+            @if (m.tipo === 'danger') { <app-icon name="trash" /> }
+            @if (m.tipo === 'confirmation') { <app-icon name="check-circle" /> }
+            {{ m.acao }}
+          </button>
+        </ng-container>
+      </app-modal>
+    }
+
+    <app-modal [open]="modalAberto() === 'form'" (openChange)="!$event && modalAberto.set(null)" type="form"
+               title="Novo projeto" description="Preencha os dados básicos. Você poderá editar depois.">
+      <div class="vitrine__coluna">
+        <app-text-field label="Nome do projeto" placeholder="Ex.: Pesquisa de satisfação" helper="Até 60 caracteres." />
+        <app-select label="Região" placeholder="Selecione uma região" [options]="regioes" />
+        <app-checkbox>Notificar a equipe por e-mail</app-checkbox>
+      </div>
+      <ng-container modalFooter>
+        <button appButton variant="secondary" type="button" (click)="modalAberto.set(null)">Cancelar</button>
+        <button appButton type="button" (click)="modalAberto.set(null)">Criar projeto</button>
+      </ng-container>
+    </app-modal>
+
+    <app-modal [(open)]="fullscreenAberto" size="fullscreen" overline="Editor de questionário" title="Mobilidade urbana 2026 — versão 3">
+      <div class="vitrine__editor">
+        <ol class="vitrine__etapas">
+          <li>Identificação</li><li class="is-atual" aria-current="step">Deslocamento diário</li><li>Avaliação do transporte</li><li>Perfil socioeconômico</li>
+        </ol>
+        <div class="vitrine__coluna vitrine__editor-main">
+          <h3 class="type-h3">Seção 2 · Deslocamento diário</h3>
+          <app-text-field label="Pergunta 2.1" helper="Texto exibido ao entrevistador." />
+          <app-select label="Região" placeholder="Selecione uma região" [options]="regioes" helper="Texto de ajuda opcional." />
+          <div class="vitrine__grupo">
+            <app-checkbox>Obrigatória</app-checkbox><app-checkbox>Permitir “Não sei”</app-checkbox><app-checkbox>Randomizar opções</app-checkbox>
+          </div>
+        </div>
+      </div>
+      <ng-container modalFooter>
+        <app-badge>Rascunho</app-badge>
+        <button appButton variant="secondary" type="button">Pré-visualizar</button>
+        <button appButton type="button" (click)="fullscreenAberto.set(false)">Publicar</button>
+      </ng-container>
+    </app-modal>
+  </section>
+
+  <section class="vitrine__secao" aria-labelledby="titulo-feedback">
+    <h2 id="titulo-feedback" class="type-h3">Feedback</h2>
+    <div class="vitrine__grupo">
+      <button appButton variant="secondary" size="sm" type="button" (click)="avisar('success')">Toast success</button>
+      <button appButton variant="secondary" size="sm" type="button" (click)="avisar('info')">Toast info</button>
+      <button appButton variant="secondary" size="sm" type="button" (click)="avisar('warning')">Toast warning</button>
+      <button appButton variant="secondary" size="sm" type="button" (click)="avisar('error')">Toast error</button>
+    </div>
+    <div class="vitrine__duas">
+      <app-alert type="success" title="Pesquisa publicada">
+        O link público já está disponível para os entrevistados.
+        <a alertActions href="#titulo-feedback">Ver detalhes</a>
+        <button alertActions type="button">Dispensar</button>
+      </app-alert>
+      <app-alert type="info" title="Nova versão do questionário" dismissible>A versão 3 substitui a anterior a partir de amanhã.</app-alert>
+      <app-alert type="warning" title="Meta de campo em risco">Faltam 452 entrevistas e restam 3 dias de coleta.</app-alert>
+      <app-alert type="error" title="Falha na sincronização">12 entrevistas não foram enviadas. Verifique a conexão.</app-alert>
+    </div>
+    <div class="vitrine__grupo">
+      <button appButton iconOnly variant="secondary" type="button" aria-label="Exportar" appTooltip="Exportar relatório em PDF">
+        <app-icon name="file" />
+      </button>
+      <button appButton iconOnly variant="secondary" type="button" aria-label="Agenda" appTooltip="Agenda de campo" tooltipPlacement="bottom">
+        <app-icon name="calendar" />
+      </button>
+      <app-popover title="Margem de erro">
+        <button popoverTrigger appButton variant="ghost" size="sm" type="button"><app-icon name="info" /> Margem de erro</button>
+        ±2 p.p. com 95% de confiança, considerando 1.248 entrevistas.
+        <a popoverActions href="#titulo-feedback">Saiba mais</a>
+      </app-popover>
+    </div>
+    <div class="vitrine__cards">
+      <app-empty-state icon="folder" title="Nenhum projeto ainda" description="Crie seu primeiro projeto para começar a coletar e analisar dados.">
+        <button appButton type="button"><app-icon name="plus" /> Criar projeto</button>
+      </app-empty-state>
+      <app-empty-state icon="search" tone="neutral" title="Nenhum resultado para “saúde 2019”" description="Tente outros termos ou remova filtros aplicados.">
+        <button appButton variant="secondary" type="button">Limpar filtros</button>
+      </app-empty-state>
+      <app-empty-state icon="alert-triangle" tone="danger" title="Não foi possível carregar" description="Os dados não responderam a tempo. Tente novamente em instantes.">
+        <button appButton type="button">Tentar novamente</button>
+      </app-empty-state>
+    </div>
+  </section>
+
+  <section class="vitrine__secao" aria-labelledby="titulo-carrossel">
+    <h2 id="titulo-carrossel" class="type-h3">Carrosséis e paginação</h2>
+
+    <app-carousel variant="image" label="Destaques da pesquisa" class="vitrine__carrossel-img">
+      @for (s of slidesImagem; track s; let i = $index) {
+        <ng-template appCarouselSlide>
+          <div class="vitrine__slide-img">
+            <app-icon name="image" [size]="48" />
+            <div class="vitrine__slide-legenda">
+              <span class="type-overline">Slide {{ i + 1 }} de {{ slidesImagem.length }}</span>
+              <span class="type-label">{{ s }}</span>
+            </div>
+          </div>
+        </ng-template>
+      }
+    </app-carousel>
+
+    <app-carousel variant="cards" title="Pesquisas recentes" label="Pesquisas recentes">
+      @for (p of slidesCards; track p.titulo) {
+        <ng-template appCarouselSlide>
+          <app-card>
+            <span class="card-eyebrow">{{ p.regiao }}</span>
+            <h3 class="card-title">{{ p.titulo }}</h3>
+            <p class="card-text">{{ p.respostas }} respostas coletadas</p>
+          </app-card>
+        </ng-template>
+      }
+    </app-carousel>
+
+    <app-carousel variant="content" label="Depoimentos" [autoplay]="6000">
+      @for (d of depoimentos; track d.autor) {
+        <ng-template appCarouselSlide>
+          <figure class="vitrine__depoimento">
+            <blockquote class="type-quote">“{{ d.texto }}”</blockquote>
+            <figcaption class="type-label">{{ d.autor }}</figcaption>
+          </figure>
+        </ng-template>
+      }
+    </app-carousel>
+
+    <div class="vitrine__grupo">
+      <app-pagination [total]="5" [(current)]="pagina" />
+      <app-pagination [total]="5" [(current)]="pagina" variant="dots" />
+      <span class="vitrine__inverso">
+        <app-pagination [total]="5" [(current)]="pagina" theme="dark" />
+        <app-pagination [total]="5" [(current)]="pagina" variant="dots" theme="dark" />
+      </span>
+      <app-pagination [total]="4" [(current)]="pagina" orientation="vertical" />
+    </div>
+  </section>
+
+  <section class="vitrine__secao" aria-labelledby="titulo-carregamento">
+    <h2 id="titulo-carregamento" class="type-h3">Carregamento</h2>
+    <div class="vitrine__cards">
+      <app-skeleton type="card" />
+      <app-skeleton type="list" [lines]="3" />
+      <app-skeleton type="text" [lines]="4" />
+    </div>
+    <div class="vitrine__cards">
+      <app-progress-bar label="Enviando respostas" [value]="progresso()" caption="32 de 50 questionários" />
+      <app-progress-bar label="Importação concluída" [value]="100" caption="50 de 50 questionários" />
+      <app-progress-bar label="Processando dados" indeterminate />
+    </div>
+    <div class="vitrine__grupo">
+      <button appButton variant="secondary" size="sm" type="button" (click)="avancar()">Avançar progresso</button>
+      <button appButton variant="secondary" size="sm" type="button" (click)="atualizando.set(!atualizando())">Alternar overlay</button>
+    </div>
+    <div class="vitrine__cards">
+      <app-loading-state title="Carregando pesquisas" description="Isso leva só alguns segundos." />
+      <app-loading-state variant="inline" title="Salvando rascunho…" />
+      <app-loading-state variant="overlay" [active]="atualizando()">
+        <app-stat-card label="Respostas hoje" value="1.248" icon="chart" trend="+12%" trendDirection="up" />
+      </app-loading-state>
+    </div>
+  </section>
+
   <section class="vitrine__secao" aria-labelledby="titulo-spinner">
     <h2 id="titulo-spinner" class="type-h3">Spinner</h2>
     <div class="vitrine__grupo">

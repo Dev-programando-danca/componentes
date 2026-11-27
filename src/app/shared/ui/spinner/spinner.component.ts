@@ -20,11 +20,11 @@ const SIZES: Record<SpinnerSize, number> = { sm: 16, md: 24, lg: 40 };
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     role: 'status',
-    class: 'spinner',
+    class: 'ds-spinner',
     '[attr.aria-label]': 'label()',
-    '[class.spinner--brand]': 'tone() === "brand"',
-    '[class.spinner--inverse]': 'tone() === "inverse"',
-    '[class.spinner--current]': 'tone() === "current"',
+    '[class.ds-spinner--brand]': 'tone() === "brand"',
+    '[class.ds-spinner--inverse]': 'tone() === "inverse"',
+    '[class.ds-spinner--current]': 'tone() === "current"',
     '[style.--spinner-size.px]': 'px()',
   },
   template: `
@@ -56,11 +56,11 @@ const SIZES: Record<SpinnerSize, number> = { sm: 16, md: 24, lg: 40 };
       transform: rotate(-90deg);
       transform-origin: center;
     }
-    :host(.spinner--brand) .spinner__arc { stroke: var(--action-primary); }
-    :host(.spinner--inverse) .spinner__track { stroke: rgb(255 255 255 / 0.24); }
-    :host(.spinner--inverse) .spinner__arc { stroke: var(--action-accent); }
-    :host(.spinner--current) .spinner__track { stroke: currentColor; opacity: 0.25; }
-    :host(.spinner--current) .spinner__arc { stroke: currentColor; }
+    :host(.ds-spinner--brand) .spinner__arc { stroke: var(--action-primary); }
+    :host(.ds-spinner--inverse) .spinner__track { stroke: rgb(255 255 255 / 0.24); }
+    :host(.ds-spinner--inverse) .spinner__arc { stroke: var(--action-accent); }
+    :host(.ds-spinner--current) .spinner__track { stroke: currentColor; opacity: 0.25; }
+    :host(.ds-spinner--current) .spinner__arc { stroke: currentColor; }
 
     @keyframes spinner-rotate { to { transform: rotate(360deg); } }
   `,
