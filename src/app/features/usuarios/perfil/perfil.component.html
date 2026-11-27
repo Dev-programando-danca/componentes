@@ -1,0 +1,49 @@
+<div class="min-vh-100 bg-light">
+  <header class="bg-white border-bottom"><div class="container py-3 d-flex justify-content-between align-items-center">
+    <a [routerLink]="auth.initialRoute()" class="text-decoration-none fw-bold fs-4">SINERGIA</a>
+    <div class="d-flex gap-2"><a [routerLink]="auth.initialRoute()" class="btn btn-outline-secondary btn-sm">Voltar ao painel</a>
+      <button class="btn btn-outline-danger btn-sm" type="button" (click)="auth.logout()">Sair</button></div>
+  </div></header>
+  <main class="container py-5" style="max-width:960px">
+    <h1 class="h2 fw-bold mb-2">Meu perfil</h1>
+    <p class="text-secondary mb-4">Atualize seus dados pessoais ou altere sua senha. Perfil e empresa são definidos pela administração.</p>
+    @if (carregando) { <p role="status">Carregando...</p> }
+    @else if (perfil) {
+      <div class="card shadow-sm mb-4"><div class="card-body p-4">
+        <div class="d-flex flex-wrap gap-3 mb-4"><span class="badge text-bg-primary">{{ perfil.tipo }}</span>
+          <span class="text-secondary">Usuário #{{ perfil.id }}</span>
+          @if (perfil.clienteId !== null) { <span class="text-secondary">Empresa #{{ perfil.clienteId }}</span> }
+        </div>
+        <h2 class="h5 mb-3">Dados cadastrais</h2>
+        <form #perfilForm="ngForm" (ngSubmit)="salvar()">
+          <div class="row g-3">
+            <div class="col-md-6"><label for="nome" class="form-label">Nome *</label><input id="nome" name="nome" class="form-control" required maxlength="45" [(ngModel)]="form.nome"></div>
+            <div class="col-md-6"><label for="email" class="form-label">E-mail *</label><input id="email" name="email" type="email" class="form-control" required email maxlength="45" [(ngModel)]="form.email"></div>
+            <div class="col-md-6"><label for="cpf" class="form-label">CPF</label><input id="cpf" name="cpf" class="form-control" maxlength="11" [(ngModel)]="form.cpf"></div>
+            <div class="col-md-6"><label for="bairro" class="form-label">Bairro</label><input id="bairro" name="bairro" class="form-control" maxlength="45" [(ngModel)]="form.bairro"></div>
+            <div class="col-md-6"><label for="cidade" class="form-label">Cidade</label><input id="cidade" name="cidade" class="form-control" maxlength="45" [(ngModel)]="form.cidade"></div>
+            <div class="col-md-3"><label for="estado" class="form-label">Estado</label><input id="estado" name="estado" class="form-control" maxlength="45" [(ngModel)]="form.estado"></div>
+            <div class="col-md-3"><label for="pais" class="form-label">País</label><input id="pais" name="pais" class="form-control" maxlength="45" [(ngModel)]="form.pais"></div>
+            <div class="col-md-4"><label for="faixa" class="form-label">Faixa etária</label><input id="faixa" name="faixaEtaria" type="number" min="0" class="form-control" [(ngModel)]="form.faixaEtaria"></div>
+          </div>
+          @if (erro) { <div class="alert alert-danger mt-3" role="alert">{{ erro }}</div> }
+          @if (sucesso) { <div class="alert alert-success mt-3" role="status">{{ sucesso }}</div> }
+          <button type="submit" class="btn btn-primary mt-4" [disabled]="!perfilForm.valid || salvando">{{ salvando ? 'Salvando...' : 'Salvar alterações' }}</button>
+        </form>
+      </div></div>
+      <div class="card shadow-sm"><div class="card-body p-4"><h2 class="h5 mb-3">Alterar senha</h2>
+        <form #senhaForm="ngForm" (ngSubmit)="trocarSenha()">
+          <div class="row g-3">
+            <div class="col-md-4"><label for="atual" class="form-label">Senha atual</label><input id="atual" name="atual" type="password" required class="form-control" [(ngModel)]="senhaAtual"></div>
+            <div class="col-md-4"><label for="nova" class="form-label">Nova senha</label><input id="nova" name="nova" type="password" required minlength="12" class="form-control" [(ngModel)]="novaSenha"></div>
+            <div class="col-md-4"><label for="confirmar" class="form-label">Confirmar nova senha</label><input id="confirmar" name="confirmar" type="password" required class="form-control" [(ngModel)]="repeticaoSenha"></div>
+          </div><p class="form-text">Mínimo de 12 caracteres.</p>
+          @if (erroSenha) { <div class="alert alert-danger" role="alert">{{ erroSenha }}</div> }
+          @if (sucessoSenha) { <div class="alert alert-success" role="status">{{ sucessoSenha }}</div> }
+          <button type="submit" class="btn btn-outline-primary" [disabled]="!senhaForm.valid || trocandoSenha">{{ trocandoSenha ? 'Alterando...' : 'Alterar senha' }}</button>
+        </form>
+      </div></div>
+    }
+    @else if (erro) { <div class="alert alert-danger">{{ erro }}</div> }
+  </main>
+</div>

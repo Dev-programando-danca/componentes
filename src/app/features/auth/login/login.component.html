@@ -1,0 +1,26 @@
+<main class="login-background min-vh-100 d-flex justify-content-center align-items-center py-5 px-3">
+  <div class="login-panel surface shadow-sm p-4 p-md-5 w-100">
+    <a routerLink="/" class="small text-secondary d-inline-flex align-items-center gap-2 mb-4">← Voltar ao início</a>
+    <h1 class="h2 fw-bold text-brand mb-2">Acessar o Sinergia</h1>
+    <p class="text-secondary mb-4">Entre com o e-mail e a senha cadastrados no sistema.</p>
+    @if (error()) { <div class="alert alert-danger" role="alert">{{ error() }}</div> }
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="mb-3">
+        <label class="form-label fw-semibold" for="email">E-mail</label>
+        <input id="email" type="email" autocomplete="username" formControlName="email" class="form-control form-control-lg"
+               [class.is-invalid]="form.controls.email.touched && form.controls.email.invalid" />
+        @if (form.controls.email.touched && form.controls.email.invalid) { <div class="invalid-feedback">Informe um e-mail válido.</div> }
+      </div>
+      <div class="mb-4">
+        <label class="form-label fw-semibold" for="senha">Senha</label>
+        <input id="senha" type="password" autocomplete="current-password" formControlName="senha" class="form-control form-control-lg"
+               [class.is-invalid]="form.controls.senha.touched && form.controls.senha.invalid" />
+        @if (form.controls.senha.touched && form.controls.senha.invalid) { <div class="invalid-feedback">Informe sua senha.</div> }
+      </div>
+      <button type="submit" class="btn btn-brand btn-lg w-100" [disabled]="loading()">
+        {{ loading() ? 'Autenticando...' : 'Entrar' }}
+      </button>
+    </form>
+    <p class="small text-secondary mt-4 mb-0">O acesso depende de um usuário ativo no backend, com perfil ADMIN, CLIENTE, EQUIPE ou PARTICIPANTE.</p>
+  </div>
+</main>

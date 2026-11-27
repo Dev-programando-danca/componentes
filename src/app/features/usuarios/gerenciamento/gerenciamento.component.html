@@ -1,0 +1,66 @@
+<div class="min-vh-100 bg-light">
+<header class="bg-white border-bottom"><nav class="container py-3 d-flex justify-content-between align-items-center gap-2">
+<a routerLink="/admin" class="text-decoration-none fw-bold fs-4">SINERGIA</a>
+<div class="d-flex gap-2"><a routerLink="/admin" class="btn btn-outline-secondary btn-sm">Painel</a>
+<a routerLink="/perfil" class="btn btn-outline-primary btn-sm">Meu perfil</a>
+<button type="button" class="btn btn-outline-danger btn-sm" (click)="auth.logout()">Sair</button></div></nav></header>
+<main class="container py-5">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+<div><p class="text-uppercase text-secondary small fw-semibold mb-1">Administração</p><h1 class="h2 fw-bold mb-1">Gerenciamento de usuários</h1>
+<p class="text-secondary mb-0">Cadastre e gerencie administradores, clientes, equipes e participantes.</p></div>
+<button type="button" class="btn btn-primary" (click)="novo()">+ Novo usuário</button></div>
+@if (erro) { <div class="alert alert-danger" role="alert">{{erro}}</div> }
+@if (sucesso) { <div class="alert alert-success" role="status">{{sucesso}}</div> }
+<div class="row g-4 align-items-start">
+<div class="col-xl-7"><section class="card shadow-sm"><div class="card-body p-4">
+<h2 class="h5 mb-3">Usuários cadastrados</h2>
+<div class="row g-2 mb-3"><div class="col-md-8"><label for="filtro" class="visually-hidden">Buscar usuários</label>
+<input id="filtro" class="form-control" placeholder="Buscar por nome, e-mail ou ID" [(ngModel)]="filtro"></div>
+<div class="col-md-4"><label for="tipoFiltro" class="visually-hidden">Filtrar por perfil</label>
+<select id="tipoFiltro" class="form-select" [(ngModel)]="tipoFiltro"><option value="TODOS">Todos os perfis</option>
+@for(role of roles;track role){<option [value]="role">{{role}}</option>}</select></div></div>
+@if(carregando){<p role="status">Carregando usuários...</p>}
+@else { <div class="table-responsive"><table class="table table-hover align-middle">
+<thead><tr><th>Usuário</th><th>Perfil</th><th>Status</th><th class="text-end">Ações</th></tr></thead>
+<tbody>@for(u of filtrados;track u.id){<tr><td><strong>{{u.nome}}</strong><div class="text-secondary small">{{u.email}}</div>
+<div class="text-secondary small">#{{u.id}}</div></td><td><span class="badge text-bg-secondary">{{u.tipo}}</span></td>
+<td><span class="badge" [class.text-bg-success]="u.status>=1" [class.text-bg-warning]="u.status===0">{{u.status===0?'Inativo':u.status===1?'Ativo':'Estado '+u.status}}</span></td>
+<td class="text-end"><div class="d-flex flex-wrap justify-content-end gap-1">
+<button type="button" class="btn btn-sm btn-outline-primary" (click)="editar(u)">Editar</button>
+<button type="button" class="btn btn-sm btn-outline-secondary" (click)="senhaUsuario=u;senhaTemporaria=''">Senha</button>
+<button type="button" class="btn btn-sm btn-outline-warning" [disabled]="ocupada || u.id===auth.session()?.usuarioId" (click)="mudarStatus(u)">{{u.status===0?'Ativar':'Inativar'}}</button>
+<button type="button" class="btn btn-sm btn-outline-danger" [disabled]="ocupada || u.id===auth.session()?.usuarioId" (click)="excluir(u)">Excluir</button>
+</div></td></tr>} @empty {<tr><td colspan="4" class="text-secondary">Nenhum usuário encontrado.</td></tr>}
+</tbody></table></div>}
+</div></section></div>
+<div class="col-xl-5"><section class="card shadow-sm"><div class="card-body p-4">
+<h2 class="h5 mb-3">{{editando===null?'Cadastrar usuário':'Editar usuário #'+editando}}</h2>
+<form #usuarioForm="ngForm" (ngSubmit)="salvar()"><div class="row g-3">
+<div class="col-12"><label class="form-label" for="admNome">Nome *</label><input id="admNome" class="form-control" required maxlength="45" name="nome" [(ngModel)]="form.nome"></div>
+<div class="col-12"><label class="form-label" for="admEmail">E-mail *</label><input id="admEmail" type="email" class="form-control" required email maxlength="45" name="email" [(ngModel)]="form.email"></div>
+<div class="col-sm-6"><label class="form-label" for="admTipo">Perfil *</label><select id="admTipo" class="form-select" name="tipo" [(ngModel)]="form.tipo">
+@for(role of roles;track role){<option [value]="role">{{role}}</option>}</select></div>
+<div class="col-sm-6"><label class="form-label" for="admCliente">ID do cliente</label><input id="admCliente" type="number" min="1" class="form-control" name="clienteId" [(ngModel)]="form.clienteId"></div>
+<div class="col-12"><label class="form-label" for="admCpf">CPF</label><input id="admCpf" class="form-control" maxlength="11" name="cpf" [(ngModel)]="form.cpf"></div>
+@if(editando===null){<div class="col-12"><label class="form-label" for="admSenha">Senha inicial *</label>
+<input id="admSenha" type="password" class="form-control" required minlength="12" name="senha" [(ngModel)]="form.senha">
+<div class="form-text">Mínimo de 12 caracteres.</div></div>}
+<div class="col-sm-6"><label class="form-label" for="admBairro">Bairro</label><input id="admBairro" class="form-control" maxlength="45" name="bairro" [(ngModel)]="form.bairro"></div>
+<div class="col-sm-6"><label class="form-label" for="admCidade">Cidade</label><input id="admCidade" class="form-control" maxlength="45" name="cidade" [(ngModel)]="form.cidade"></div>
+<div class="col-sm-6"><label class="form-label" for="admEstado">Estado</label><input id="admEstado" class="form-control" maxlength="45" name="estado" [(ngModel)]="form.estado"></div>
+<div class="col-sm-6"><label class="form-label" for="admPais">País</label><input id="admPais" class="form-control" maxlength="45" name="pais" [(ngModel)]="form.pais"></div>
+<div class="col-sm-6"><label class="form-label" for="admFaixa">Faixa etária</label><input id="admFaixa" type="number" min="0" class="form-control" name="faixaEtaria" [(ngModel)]="form.faixaEtaria"></div>
+<div class="col-12"><h3 class="h6 mt-2">Permissões numéricas (conforme banco)</h3><p class="small text-secondary">Valores preservados; não substituem a autorização por perfil.</p></div>
+<div class="col-sm-4"><label class="form-label" for="permCliente">Cliente</label><input id="permCliente" type="number" class="form-control" name="permissaoCliente" [(ngModel)]="form.permissaoCliente"></div>
+<div class="col-sm-4"><label class="form-label" for="permEquipe">Equipe</label><input id="permEquipe" type="number" class="form-control" name="permissaoEquipe" [(ngModel)]="form.permissaoEquipe"></div>
+<div class="col-sm-4"><label class="form-label" for="permParticipante">Participante</label><input id="permParticipante" type="number" class="form-control" name="permissaoParticipante" [(ngModel)]="form.permissaoParticipante"></div>
+</div><div class="d-flex gap-2 mt-4"><button type="submit" class="btn btn-primary" [disabled]="!usuarioForm.valid || ocupada">{{ocupada?'Salvando...':'Salvar'}}</button>
+<button type="button" class="btn btn-outline-secondary" (click)="novo()">Limpar</button></div></form>
+</div></section></div></div>
+@if(senhaUsuario){<section class="card border-primary mt-4" style="max-width:540px"><div class="card-body">
+<h2 class="h5">Redefinir senha — {{senhaUsuario.nome}}</h2><form #resetForm="ngForm" (ngSubmit)="redefinirSenha()">
+<label for="novaSenhaAdmin" class="form-label">Nova senha (mínimo de 12 caracteres)</label>
+<input id="novaSenhaAdmin" name="novaSenhaAdmin" type="password" class="form-control" required minlength="12" [(ngModel)]="senhaTemporaria">
+<div class="d-flex gap-2 mt-3"><button class="btn btn-primary" [disabled]="!resetForm.valid || ocupada" type="submit">Atualizar senha</button>
+<button type="button" class="btn btn-outline-secondary" (click)="senhaUsuario=null;senhaTemporaria=''">Cancelar</button></div></form></div></section>}
+</main></div>
